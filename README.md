@@ -4,6 +4,8 @@ A small browser platformer for Malia.
 
 **Slogan:** There's a little bit of everywhere growing inside of me
 
+Play online: https://dennisras.github.io/malia-collecting-little-pieces/
+
 ## Play locally
 
 ```bash
