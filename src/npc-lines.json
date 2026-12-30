@@ -1,0 +1,63 @@
+{
+  "hawaii": {
+    "beachFriend": [
+      "Aloha, that sun is so nice!",
+      "The waves look amazing today.",
+      "This breeze is everything.",
+      "Wauw, those palm trees!"
+    ],
+    "ukulele": [
+      "This sunshine is everything.",
+      "Island vibes forever!",
+      "The ocean is so pretty today.",
+      "I could stay here all day."
+    ]
+  },
+  "tokyo": {
+    "pianist": [
+      "These keys feel like stars.",
+      "Kon'nichiwa, love this night!",
+      "The city lights are glowing."
+    ],
+    "taiko": [
+      "That beat is everything!",
+      "Tokyo nights are alive!",
+      "Wauw, those drums are so cool."
+    ],
+    "cityFriend": [
+      "The lights are glowing!",
+      "New friends everywhere!",
+      "This night feels electric."
+    ]
+  },
+  "wales": {
+    "singer": [
+      "Cariad, what a pretty view!",
+      "The hills look so peaceful.",
+      "This rain feels kind of cozy.",
+      "The mist makes everything soft.",
+      "These old stones feel ancient.",
+      "A little song for the valley.",
+      "The grass shines after rain.",
+      "I love this quiet hillside.",
+      "Listen, the wind is humming.",
+      "Every hill holds a story."
+    ],
+    "mother": [
+      "Keep your head up.",
+      "Keep your heart open.",
+      "You'll figure out the way.",
+      "Every little piece matters.",
+      "The hills are rooting for you.",
+      "Brave steps, one at a time.",
+      "You carry so much light.",
+      "Home is wherever you grow.",
+      "Take the next stone gently.",
+      "Your courage looks lovely."
+    ]
+  },
+  "pickles": {
+    "left": "I'm Pickle Rick",
+    "right": "Let's steal this. Go go!"
+  }
+}

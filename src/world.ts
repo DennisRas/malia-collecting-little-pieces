@@ -1,3 +1,4 @@
+import npcLines from "./npc-lines.json";
 import type { Checkpoint, Npc, Piece, Platform, Region } from "./types.ts";
 
 export const VIEW_W = 960;
@@ -87,18 +88,23 @@ export function placeName(region: Region): string {
   return "Welsh hills";
 }
 
-export function speechFor(kind: Npc["kind"], seed: number): string {
-  const lines: Record<Npc["kind"], string[]> = {
-    beachFriend: ["Aloha, that sun is so nice!", "The waves look amazing today.", "This breeze is everything.", "Wauw, those palm trees!"],
-    ukulele: ["This sunshine is everything.", "Island vibes forever!", "The ocean is so pretty today.", "I could stay here all day."],
-    pianist: ["These keys feel like stars.", "Kon'nichiwa, love this night!", "The city lights are glowing."],
-    taiko: ["That beat is everything!", "Tokyo nights are alive!", "Wauw, those drums are so cool."],
-    cityFriend: ["The lights are glowing!", "New friends everywhere!", "This night feels electric."],
-    singer: ["Cariad, what a pretty view!", "The hills look so peaceful.", "This rain feels kind of cozy."],
-    mother: ["Keep your head up.", "Keep your heart open.", "You'll figure out the way."],
-  };
-  const options = lines[kind];
-  return options[Math.abs(Math.floor(seed)) % options.length];
+const NPC_LINES: Record<Npc["kind"], string[]> = {
+  beachFriend: npcLines.hawaii.beachFriend,
+  ukulele: npcLines.hawaii.ukulele,
+  pianist: npcLines.tokyo.pianist,
+  taiko: npcLines.tokyo.taiko,
+  cityFriend: npcLines.tokyo.cityFriend,
+  singer: npcLines.wales.singer,
+  mother: npcLines.wales.mother,
+};
+
+export function speechFor(kind: Npc["kind"], seed: number, avoid?: string): string {
+  const options = NPC_LINES[kind];
+  let index = Math.abs(Math.floor(seed)) % options.length;
+  if (avoid && options.length > 1 && options[index] === avoid) {
+    index = (index + 1) % options.length;
+  }
+  return options[index];
 }
 
 export function resetPieces(): void {

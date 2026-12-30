@@ -1,3 +1,4 @@
+import npcLines from "./npc-lines.json";
 import type { GameMode, Npc, Particle, Piece, Player, RainDrop, Region } from "./types.ts";
 import {
   DRAGON_X,
@@ -1791,9 +1792,9 @@ export function drawBombButton(
 }
 
 export function iceCreamSpeeches(scene: IceCreamScene): { x: number; y: number; text: string }[] {
-  if (scene.phase === "talk") return [{ x: scene.leftX, y: 470, text: "I'm Pickle Rick" }];
+  if (scene.phase === "talk") return [{ x: scene.leftX, y: 470, text: npcLines.pickles.left }];
   if (scene.phase === "lift" || scene.phase === "run") {
-    return [{ x: scene.rightX, y: 470, text: "Let's steal this. Go go!" }];
+    return [{ x: scene.rightX, y: 470, text: npcLines.pickles.right }];
   }
   return [];
 }

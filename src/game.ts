@@ -85,6 +85,7 @@ export class Game {
   private muted = false;
   private speeches: { npc: number; text: string; until: number }[] = [];
   private spokenAt: number[] = [];
+  private lastSpeech: string[] = [];
   private ice = this.freshIce();
   private bomb = this.freshBomb();
   private bombClicks = 0;
@@ -242,6 +243,7 @@ export class Game {
     this.won = false;
     this.speeches = [];
     this.spokenAt = [];
+    this.lastSpeech = [];
     this.ice = this.freshIce();
     this.bomb = this.freshBomb();
     this.bombClicks = 0;
@@ -570,9 +572,11 @@ export class Game {
       if (Math.abs(playerX - npc.x) > 92) return;
       if (this.time < (this.spokenAt[index] ?? -99) + 7) return;
       this.spokenAt[index] = this.time;
+      const text = speechFor(npc.kind, this.time * 10 + index * 3, this.lastSpeech[index]);
+      this.lastSpeech[index] = text;
       this.speeches.push({
         npc: index,
-        text: speechFor(npc.kind, this.time * 10 + index * 3),
+        text,
         until: this.time + 5,
       });
     });
